@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>PanenCerdas – Cegah Susut Hasil Pascapanen</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700;800&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 100 100%27%3E%3Ctext y=%27.9em%27 font-size=%2790%27%3E%F0%9F%8C%BE%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div class="auth" id="auth" role="dialog" aria-modal="true" aria-labelledby="at"><div class="box">
+<button class="x" id="ax" aria-label="Tutup">×</button>
+<div class="logo"><i>🌾</i>PanenCerdas</div>
+<h2 id="at" style="font-size:26px;margin-top:16px">Masuk ke akun</h2>
+<p class="sub" id="as">Lanjutkan menghitung susut panen Anda.</p>
+<div class="tabs" role="tablist"><button role="tab" id="tm" data-t="masuk">Masuk</button><button role="tab" id="td" data-t="daftar">Daftar</button></div>
+<form id="af" novalidate>
+<div class="fld" id="nmw"><label for="nm">Nama lengkap</label><input id="nm" autocomplete="name"></div>
+<label for="em">Email</label><input id="em" type="email" autocomplete="email">
+<label for="pw">Kata sandi</label><input id="pw" type="password" autocomplete="current-password">
+<div class="fld" id="cfw"><label for="cf">Ulangi kata sandi</label><input id="cf" type="password" autocomplete="new-password"></div>
+<div class="err" id="er" role="alert"></div>
+<button class="btn" id="sb" style="width:100%">Masuk</button>
+</form>
+<p class="sub" style="margin-top:14px;font-size:12px">Prototipe: akun hanya tersimpan di browser ini dan tidak dikirim ke server.</p>
+</div></div>
+<div class="toast" id="toast" role="status"></div>
+<header class='top'><div class='in'><a class='logo' href='#beranda' style='text-decoration:none;color:inherit'><i>🌾</i>PanenCerdas</a><nav class='menu' aria-label='Menu utama'><a href='#beranda' data-p='beranda'>Beranda</a><a href='#hitung' data-p='hitung'>Hitung</a><a href='#pantau' data-p='pantau'>Pantau gudang</a><a href='#asisten' data-p='asisten'>Asisten</a><a href='#riwayat' data-p='riwayat'>Riwayat</a><a href='#tentang' data-p='tentang'>Tentang</a></nav><div class='nav-r' id='navr'></div></div></header>
+<main class='page' data-p='beranda'><div class='wrap'>
+<header class="hero">
+<div>
+<h1><span><b>Panen sudah susah,</b></span><span><b>jangan sampai</b></span><span><b>hilang di gudang.</b></span></h1>
+<p>Masukkan hasil panen Anda. PanenCerdas menghitung berapa kilogram dan berapa rupiah yang terancam hilang, lalu memberi langkah pengeringan dan penyimpanan yang tepat.</p>
+<div class="cta"><a class="btn" href="#studio">Hitung susut panen</a><a class="btn ghost" href="#beda">Apa bedanya?</a></div>
+</div>
+<div class="field-art" aria-hidden="true">
+<svg viewBox="0 0 400 400"><circle cx="200" cy="210" r="170" fill="var(--soft)"/><circle cx="200" cy="120" r="46" fill="var(--gold)" opacity=".9"/>
+<g id="g"></g><path d="M20 340 Q200 300 380 340 V400 H20Z" fill="var(--brand)"/></svg>
+<div class="tag a">Susut bisa dicegah<b id="tg1">±12%</b></div>
+<div class="tag b">Nilai terselamatkan<b id="tg2">Rp 0</b></div>
+</div>
+</header>
+</div></main>
+
+<main class='page' data-p='hitung'><section id="studio"><div class="wrap">
+<div class="head reveal"><h2>Ruang hitung panen</h2><p>Ubah angka di kiri. Semua hasil di kanan langsung berubah.</p></div>
+<div class="gate" id="gate"><div class="card"><h3 style="justify-content:center">🔒 Masuk dulu</h3><p class="sub">Buat akun gratis atau masuk untuk memakai ruang hitung panen.</p><div class="cta"><a class="btn" href="#daftar">Daftar akun</a><a class="btn ghost" href="#masuk">Masuk</a></div></div></div>
+<div class="studio locked" id="stu">
+<div class="card inputs">
+<label for="kom">Komoditas</label>
+<select id="kom"><option value="jagung">Jagung</option><option value="padi">Gabah padi</option><option value="kedelai">Kedelai</option><option value="kopi">Kopi</option></select>
+<label for="bobot">Berat panen (kg)</label>
+<input type="number" id="bobot" value="500" min="1" max="100000">
+<label for="air">Kadar air <span class="rv" id="airv">24%</span></label>
+<input type="range" id="air" min="10" max="35" value="24">
+<label>Kondisi hasil panen</label>
+<div class="seg" id="kon"><button aria-pressed="true" data-v="0">Baik</button><button aria-pressed="false" data-v="4">Lembap</button><button aria-pressed="false" data-v="10">Berjamur</button></div>
+<label>Cuaca hari ini</label>
+<div class="seg" id="cua"><button aria-pressed="true" data-v="cerah">Cerah</button><button aria-pressed="false" data-v="berawan">Berawan</button><button aria-pressed="false" data-v="hujan">Hujan</button></div>
+<label for="suhu">Suhu <span class="rv" id="suhuv">30°C</span></label>
+<input type="range" id="suhu" min="20" max="38" value="30">
+<label for="rh">Kelembapan udara <span class="rv" id="rhv">75%</span></label>
+<input type="range" id="rh" min="40" max="98" value="75">
+</div>
+
+<div class="out">
+<div class="card wide"><h3>📉 Estimasi susut</h3>
+<div class="big" id="kg">0 kg</div><div class="sub" id="pct"></div>
+<div class="big" style="font-size:30px;margin-top:16px" id="rp">Rp 0</div><div class="sub">nilai ekonomi yang berisiko hilang</div>
+<div class="meter"><i id="mt"></i></div></div>
+
+<div class="card"><h3>☀️ Rekomendasi pengeringan</h3><div id="recs"></div></div>
+
+<div class="card"><h3>🏚️ Risiko penyimpanan</h3>
+<svg class="gauge" viewBox="0 0 260 150"><defs><linearGradient id="gg"><stop offset="0" stop-color="#3FAE6A"/><stop offset=".5" stop-color="#E0A526"/><stop offset="1" stop-color="#C9432B"/></linearGradient></defs>
+<path d="M20 130 A110 110 0 0 1 240 130" fill="none" stroke="url(#gg)" stroke-width="22" stroke-linecap="round"/>
+<g class="needle" id="nd"><line x1="130" y1="130" x2="130" y2="40" stroke="var(--ink)" stroke-width="4" stroke-linecap="round"/><circle cx="130" cy="130" r="9" fill="var(--ink)"/></g></svg>
+<div class="gl" id="gl">Rendah</div><div class="sub" style="text-align:center" id="gs"></div></div>
+
+<div class="card wide"><h3>💰 Simulasi keuntungan</h3>
+<div class="bars"><div class="bar"><div id="b1" style="background:var(--alert)"></div><span>Tanpa rekomendasi</span></div><div class="bar"><div id="b2" style="background:var(--brand)"></div><span>Dengan PanenCerdas</span></div></div>
+<div class="win" id="win"></div><button class='btn' id='sv' style='margin-top:14px'>Simpan ke riwayat</button></div>
+</div>
+</div>
+</div></section>
+
+</main><main class='page' data-p='beranda'><section id="beda"><div class="wrap">
+<div class="head reveal"><h2>Bukan sekadar pencatat panen</h2><p>Aplikasi biasa menampilkan data. PanenCerdas menghitung kerugian yang bisa dicegah dan menyuruh Anda bertindak.</p></div>
+<div class="scroll reveal"><table class="cmp"><tr><th>Aplikasi biasa</th><th>PanenCerdas</th></tr>
+<tr><td>Mencatat hasil panen</td><td>Memperkirakan hasil yang berpotensi hilang</td></tr>
+<tr><td>Menampilkan kadar air</td><td>Memberi rekomendasi pengeringan</td></tr>
+<tr><td>Menampilkan kondisi penyimpanan</td><td>Memperingatkan risiko kerusakan</td></tr>
+<tr><td>Menampilkan data panen</td><td>Menghitung nilai ekonomi yang terselamatkan</td></tr></table></div>
+</div></section>
+
+<section><div class="wrap">
+<div class="head reveal"><h2>Cara kerjanya</h2></div>
+<div class="steps">
+<div class="card reveal"><div class="n">1</div><h3>Isi data</h3><p>Komoditas, berat, kadar air, dan kondisi panen.</p></div>
+<div class="card reveal"><div class="n">2</div><h3>Lihat susut</h3><p>Sistem menghitung kilogram dan rupiah yang berisiko hilang.</p></div>
+<div class="card reveal"><div class="n">3</div><h3>Ikuti saran</h3><p>Pengeringan dan penyimpanan disesuaikan cuaca.</p></div>
+<div class="card reveal"><div class="n">4</div><h3>Bandingkan</h3><p>Lihat selisih pendapatan sebelum dan sesudah.</p></div>
+</div></div></section>
+
+</main>
+<main class='page' data-p='pantau'><section><div class='wrap'>
+<div class='head'><h2>Pemantau gudang</h2><p>Simulasi sensor suhu dan kelembapan. Picu lonjakan kelembapan dan lihat peringatan dininya.</p></div>
+<div class='grid2'>
+<div class='card'><h3>📡 Sensor gudang <span class='chip ok' id='gst' style='margin-left:auto'>Aman</span></h3>
+<div style='display:flex;gap:28px;flex-wrap:wrap;margin-bottom:12px'><div><div class='big2' id='rhn'>68%</div><div class='sub'>kelembapan</div></div><div><div class='big2' id='tpn'>29°C</div><div class='sub'>suhu</div></div></div>
+<svg class='chart' viewBox='0 0 600 170' preserveAspectRatio='none' role='img' aria-label='Grafik kelembapan dan suhu'><line x1='0' x2='600' y1='71' y2='71' stroke='var(--alert)' stroke-dasharray='6 6' opacity='.6'/><polyline id='lr' fill='none' stroke='var(--sky)' stroke-width='3'/><polyline id='lt' fill='none' stroke='var(--gold)' stroke-width='3'/></svg>
+<p class='sub'>Biru: kelembapan. Kuning: suhu. Garis putus-putus: batas aman 75%.</p>
+<div class='alert' id='al'></div></div>
+<div class='card'><h3>🎛️ Kontrol simulasi</h3><div style='text-align:center;margin:6px 0 10px'><span id='fn' style='font-size:56px;display:inline-block'>🌀</span><div class='sub' id='fs'>Kipas ventilasi mati</div></div>
+<div class='row' style='flex-direction:column'><button class='btn' id='bsp' style='background:var(--alert);color:#fff'>Picu lonjakan kelembapan</button><button class='btn' id='bfan'>Nyalakan kipas</button><button class='btn ghost' id='bnm'>Kembalikan normal</button></div></div>
+</div></div></section>
+<section style='padding-top:0'><div class='wrap'><div class='head'><h2>Prakiraan 5 hari</h2><p id='fcs'></p></div><div class='fc' id='fc'></div></div></section></main>
+<main class='page' data-p='asisten'><section><div class='wrap' style='max-width:760px'>
+<div class='head'><h2>Asisten PanenCerdas</h2><p>Tanya soal pengeringan, penyimpanan, jamur, atau minta ringkasan hasil hitung Anda.</p></div>
+<div class='card'><div class='chat' id='chat' aria-live='polite'></div><div class='chips' id='chips'></div>
+<div class='cf'><input id='ci' placeholder='Tulis pertanyaan' aria-label='Pertanyaan'><button class='btn sm' id='cs'>Kirim</button></div></div>
+</div></section></main>
+<main class='page' data-p='riwayat'><section><div class='wrap'>
+<div class='head'><h2>Riwayat hitung</h2><p>Hasil yang Anda simpan dari ruang hitung.</p></div>
+<div class='stats' id='hs'><div class='card'><div class='big' id='h1'>0</div><div class='sub'>hitungan tersimpan</div></div><div class='card'><div class='big' id='h2'>0 kg</div><div class='sub'>total bisa diselamatkan</div></div><div class='card'><div class='big' id='h3'>Rp 0</div><div class='sub'>total nilai terselamatkan</div></div></div>
+<div class='card' id='hl'></div></div></section></main>
+<main class='page' data-p='tentang'><section><div class='wrap'>
+<div class='head'><h2>Tentang PanenCerdas</h2><p>Setelah panen, petani sering kehilangan hasil karena kadar air tinggi, jadwal pengeringan yang kurang tepat, dan penyimpanan yang lembap. PanenCerdas mengubah masalah itu menjadi angka dan tindakan.</p></div>
+<div class='steps' style='grid-template-columns:repeat(4,1fr)'>
+<div class='card'><div class='n'>📉</div><h3>Estimasi susut</h3><p>Hitung kilogram dan rupiah yang berisiko hilang.</p></div>
+<div class='card'><div class='n'>☀️</div><h3>Pengeringan cerdas</h3><p>Saran jemur atau mesin sesuai cuaca.</p></div>
+<div class='card'><div class='n'>🏚️</div><h3>Risiko penyimpanan</h3><p>Peringatan dini jamur dan lembap.</p></div>
+<div class='card'><div class='n'>💰</div><h3>Simulasi keuntungan</h3><p>Bandingkan sebelum dan sesudah.</p></div>
+<div class='card'><div class='n'>📡</div><h3>Pemantau gudang</h3><p>Grafik sensor langsung dengan alarm.</p></div>
+<div class='card'><div class='n'>🌦️</div><h3>Hari terbaik jemur</h3><p>Prakiraan 5 hari dengan skor.</p></div>
+<div class='card'><div class='n'>💬</div><h3>Asisten tanya jawab</h3><p>Jawaban cepat untuk masalah panen.</p></div>
+<div class='card'><div class='n'>🗂️</div><h3>Riwayat hitung</h3><p>Simpan hasil dan lihat total terselamatkan.</p></div></div>
+<div class='card' style='margin-top:22px'><h3>🧰 Teknologi</h3><div class='chips'><span class='chip'>HTML, CSS, JavaScript</span><span class='chip'>React (rencana)</span><span class='chip'>Laravel atau FastAPI (rencana)</span><span class='chip'>MySQL atau PostgreSQL (rencana)</span><span class='chip'>Sensor IoT (rencana)</span></div></div>
+<div class='card' style='margin-top:22px;text-align:center'><h3 style='justify-content:center'>👥 Dibuat oleh TIM Hihuuu</h3><p class='sub'>Prototipe ini disusun untuk lomba inovasi pertanian digital.</p></div>
+</div></section></main>
+<footer class='foot'><div class='wrap'><div class='fg'><div><div class='logo' style='color:#fff'><i>🌾</i>PanenCerdas</div><p>Sistem prediksi dan rekomendasi berbasis AI untuk mencegah susut hasil pascapanen dan menambah nilai ekonomi petani.</p></div><div><b>Menu</b><a href='#hitung'>Hitung susut</a><a href='#pantau'>Pantau gudang</a><a href='#asisten'>Asisten</a><a href='#riwayat'>Riwayat</a></div><div><b>Catatan</b><span>Prototipe simulasi, bukan data lapangan.</span><a href='#tentang'>Tentang kami</a></div></div><div class='fb'><span>© 2026 PanenCerdas</span><span>Dibuat oleh <b>TIM Hihuuu</b> 🌱</span></div></div></footer>
+
+<script src="js/app.js"></script>
+</body>
+</html>
